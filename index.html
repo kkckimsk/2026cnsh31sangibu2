@@ -1,0 +1,2011 @@
+F<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3학년 생활기록부 활동 기록 수합</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-2: #eef3f7;
+      --text: #18202a;
+      --muted: #5e6b7a;
+      --line: #d6dde7;
+      --strong-line: #aeb9c8;
+      --accent: #1f7a53;
+      --accent-dark: #15573b;
+      --blue: #215f9a;
+      --blue-dark: #17456f;
+      --warning: #9a5b00;
+      --danger: #a43a3a;
+      --shadow: 0 10px 30px rgba(24, 32, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 42px;
+      padding: 0 14px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: #122235;
+      color: #f5f8fb;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 24px 22px;
+      position: sticky;
+      top: 0;
+    }
+
+    .sidebar h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+
+    .sidebar .subtitle {
+      color: #c5d1de;
+      margin: 0 0 24px;
+      font-size: 14px;
+    }
+
+    .guide-block {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+
+    .guide-block h2 {
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+
+    .guide-block p,
+    .guide-block li {
+      color: #dbe4ec;
+      font-size: 13px;
+    }
+
+    .guide-block ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .main {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .topbar h2 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .status-pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      color: var(--muted);
+      padding: 8px 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .status-pill strong {
+      color: var(--accent-dark);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .panel h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid .wide {
+      grid-column: 1 / -1;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .info-box h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .info-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .meta-item {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fff;
+      min-height: 56px;
+    }
+
+    .meta-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0 0;
+    }
+
+    .warning {
+      border-left: 4px solid var(--warning);
+      background: #fff8ed;
+      padding: 10px 12px;
+      margin: 12px 0 0;
+      color: #4c360f;
+      font-size: 13px;
+    }
+
+    .record-guide {
+      border: 1px solid #bfd4e6;
+      background: #f4f9fd;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .record-guide h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .record-guide p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+
+    .record-guide ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .record-guide li {
+      color: var(--text);
+      font-size: 13px;
+      margin: 4px 0;
+    }
+
+    .submission-meter {
+      border: 1px solid var(--line);
+      background: #f8fbfd;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .meter-top strong {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .meter-top span {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .meter-track {
+      height: 10px;
+      background: #dfe7ef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      width: 0;
+      height: 100%;
+      background: var(--warning);
+      border-radius: 999px;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .meter-fill.ready {
+      background: var(--accent);
+    }
+
+    .submit-wait-notice {
+      border: 2px solid #d38b2c;
+      background: #fff8ed;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 14px 0 0;
+      color: #3f2a09;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .submit-wait-notice span {
+      display: block;
+      color: #634111;
+      font-size: 13px;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--strong-line);
+    }
+
+    .btn-light:hover {
+      background: #edf2f7;
+    }
+
+    .btn-danger {
+      background: #fff;
+      color: var(--danger);
+      border: 1px solid #d7a5a5;
+    }
+
+    .char-line {
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .char-line strong {
+      color: var(--text);
+    }
+
+    .settings {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .settings summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 14px 16px;
+    }
+
+    .settings-body {
+      border-top: 1px solid var(--line);
+      padding: 16px;
+    }
+
+    .output-text {
+      min-height: 180px;
+      font-size: 15px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    #submitMessage {
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      min-height: 24px;
+    }
+
+    #submitMessage.working {
+      background: #fff8ed;
+      border: 2px solid #d38b2c;
+      color: #3f2a09;
+      padding: 12px 14px;
+    }
+
+    #submitMessage.success {
+      background: #eef8f0;
+      border: 1px solid #9dcfac;
+      color: #185f2c;
+      padding: 12px 14px;
+    }
+
+    #submitMessage.error {
+      background: #fff0f0;
+      border: 1px solid #df9999;
+      color: #8b1e1e;
+      padding: 12px 14px;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        display: block;
+      }
+
+      .sidebar {
+        height: auto;
+        position: static;
+      }
+
+      .main {
+        padding: 16px;
+      }
+
+      .form-grid,
+      .info-grid,
+      .meta-list {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .status-pill {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>3학년 생활기록부 활동 기록</h1>
+      <p class="subtitle">자율 · 진로 · 개인세부특기사항 자료 수합</p>
+
+      <section class="guide-block">
+        <h2>프로그램 소개</h2>
+        <p>
+          이 화면은 2026학년도 3학년 학생들이 학교 활동 참여 내용을 직접 정리해 선생님께 제출하기 위한 수합용 프로그램입니다.
+          작성 내용은 생활기록부에 그대로 붙이는 최종 문장이 아니라, 선생님이 사실 확인 후 생기부 문장으로 다듬기 위한 기초 자료입니다.
+        </p>
+        <p>
+          생기부는 교사가 확인할 수 있는 학교 활동의 사실, 과정, 성장 모습을 바탕으로 기록됩니다. 따라서 "참여했다", "좋았다"보다 내가 실제로 한 행동과 변화가 보이게 써 주세요.
+        </p>
+      </section>
+
+      <section class="guide-block">
+        <h2>좋은 작성 기준</h2>
+        <ul>
+          <li>사실 중심: 활동명, 역할, 과정, 결과가 드러나게 쓰기</li>
+          <li>과정 중심: 조사, 실험, 토의, 발표, 문제 해결 방법 쓰기</li>
+          <li>성장 중심: 배운 점, 생각 변화, 역량, 태도 변화 쓰기</li>
+          <li>연결 중심: 교과 개념, 진로 관심, 후속 탐구로 이어 쓰기</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h2>피해야 할 표현</h2>
+        <ul>
+          <li>"재미있었다", "열심히 했다"만 있는 단순 감상</li>
+          <li>실제로 하지 않은 역할, 과장된 결과, 확인하기 어려운 내용</li>
+          <li>친구보다 잘했다는 비교, 순위 중심 표현, 개인정보</li>
+          <li>학교 활동과 관련 없는 외부 실적이나 홍보성 문장</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h2>좋은 예시</h2>
+        <p>
+          교내 수학 통계포스터 대회에서 지역 교통량 자료를 수집하고 시간대별 변화를 그래프로 정리함. 표본 범위에 따라 결론이 달라질 수 있음을 발표하며 자료 해석의 신뢰도 문제를 이해함.
+          이후 공공데이터 활용 사례를 추가로 찾아보며 데이터 분석과 도시 문제 해결 분야에 대한 관심을 확장함.
+        </p>
+        <p>
+          피할 예: 통계포스터 대회에 참가했고 재미있었다. 친구들과 협력해서 좋았다.
+        </p>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h2>학생 작성 화면</h2>
+        <div id="saveStatus" class="status-pill">자동 저장 대기 중</div>
+      </div>
+
+      <details id="teacherSettings" class="settings hidden">
+        <summary>교사용 수합 설정(학생 입력 아님)</summary>
+        <div class="settings-body">
+          <label for="endpointInput">Google Apps Script 웹앱 URL</label>
+          <input id="endpointInput" type="url" placeholder="https://script.google.com/macros/s/배포ID/exec">
+          <p class="hint">이 칸은 선생님 테스트용입니다. 실제 배포할 때는 HTML 안의 DEFAULT_ENDPOINT_URL에 웹앱 URL을 미리 넣어 학생에게 전달하세요.</p>
+          <div class="row-actions">
+            <button id="saveEndpointBtn" type="button" class="btn-light">주소 저장</button>
+            <button id="clearEndpointBtn" type="button" class="btn-light">주소 지우기</button>
+          </div>
+        </div>
+      </details>
+
+      <section class="panel">
+        <h3>학생 정보 및 활동 선택</h3>
+        <div class="form-grid">
+          <div>
+            <label for="studentIdInput">학번 <span class="required">*</span></label>
+            <input id="studentIdInput" type="text" inputmode="numeric" maxlength="4" placeholder="예: 3100">
+          </div>
+          <div>
+            <label for="studentNameInput">이름 <span class="required">*</span></label>
+            <input id="studentNameInput" type="text" placeholder="예: 홍길동">
+          </div>
+          <div class="wide">
+            <label for="activitySelect">참여 활동 <span class="required">*</span></label>
+            <select id="activitySelect">
+              <option value="">활동을 선택하세요</option>
+            </select>
+          </div>
+          <div id="customActivityWrap" class="wide hidden">
+            <label for="customActivityNameInput">기타 활동명 <span class="required">*</span></label>
+            <input id="customActivityNameInput" type="text" placeholder="예: 교내 자율탐구 발표, 학급 프로젝트, 추가 진로특강">
+            <p class="hint">목록에 없는 학교 활동을 제출할 때만 직접 입력하세요. 가능하면 실제 활동명과 날짜 또는 주제를 함께 적어 주세요.</p>
+          </div>
+          <div>
+            <label for="recordTypeSelect">기록 영역 <span class="required">*</span></label>
+            <select id="recordTypeSelect">
+              <option value="">활동을 먼저 선택하세요</option>
+            </select>
+          </div>
+          <div>
+            <label for="studentClass">학급</label>
+            <input id="studentClass" type="text" readonly placeholder="학번 입력 시 자동 표시">
+          </div>
+          <div id="recordTypeGuide" class="record-guide wide hidden">
+            <h4 id="recordTypeTitle"></h4>
+            <p id="recordTypeDescription"></p>
+            <ul id="recordTypeIdeas"></ul>
+          </div>
+        </div>
+        <p class="hint">학번과 이름은 본인이 직접 입력하세요. 다른 학생 정보를 입력하면 수합 자료 확인이 어려워집니다.</p>
+      </section>
+
+      <section id="activityPanel" class="panel hidden">
+        <h3>선택한 활동 안내</h3>
+        <div class="info-grid">
+          <div class="info-box">
+            <h4>활동 개요</h4>
+            <p id="activityIntro"></p>
+          </div>
+          <div class="info-box">
+            <h4>작성 예시</h4>
+            <p id="activityExample"></p>
+          </div>
+        </div>
+        <div class="meta-list">
+          <div class="meta-item"><span>시행 부서</span><strong id="activityDept"></strong></div>
+          <div class="meta-item"><span>시행 시기</span><strong id="activityMonth"></strong></div>
+          <div class="meta-item"><span>참가 대상</span><strong id="activityAudience"></strong></div>
+          <div class="meta-item"><span>활동 기간</span><strong id="activityPeriod"></strong></div>
+        </div>
+        <div class="warning">
+          예시 문장을 그대로 복사하지 말고, 본인이 실제로 한 일과 느낀 변화를 중심으로 바꾸어 작성하세요.
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>생기부 자료 작성 요령</h3>
+        <div class="info-grid">
+          <div class="info-box">
+            <h4>학생이 써야 할 내용</h4>
+            <p>활동에서 맡은 역할, 실제 수행 과정, 구체적인 장면, 새롭게 알게 된 점, 진로·교과와 연결한 생각을 충분히 적어 주세요. 선생님은 이 자료를 바탕으로 사실 확인 후 생활기록부 문장으로 정리합니다.</p>
+          </div>
+          <div class="info-box">
+            <h4>좋은 문장의 모양</h4>
+            <p>활동명에 참여함 → 자료를 조사하고 실습함 → 오류나 어려움을 해결함 → 개념을 이해함 → 진로 관심이나 후속 탐구로 이어짐처럼 과정과 변화가 보이면 좋습니다.</p>
+          </div>
+        </div>
+        <div class="warning">
+          많이 써도 괜찮습니다. 선생님이 최종 문장으로 줄일 수 있도록, 짧은 감상보다 확인 가능한 사실과 구체 장면을 넉넉히 적어 주세요.
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>작성 내용</h3>
+        <div class="form-grid">
+          <div class="wide">
+            <label for="purposeText">1. 참여 동기와 주제 선택 이유 <span class="required">*</span></label>
+            <textarea id="purposeText" placeholder="예: 이 활동을 선택한 이유, 관심을 갖게 된 계기, 탐구하거나 해결하고 싶었던 질문"></textarea>
+          </div>
+          <div class="wide">
+            <label for="actionText">2. 내가 맡은 역할과 실제 수행 과정 <span class="required">*</span></label>
+            <textarea id="actionText" placeholder="예: 맡은 역할, 조사한 자료, 실험·실습 과정, 코딩·제작·발표·운영한 내용"></textarea>
+          </div>
+          <div class="wide">
+            <label for="evidenceText">3. 기억나는 구체 장면·자료·결과 <span class="required">*</span></label>
+            <textarea id="evidenceText" placeholder="예: 인상 깊었던 질문, 발표한 내용, 실험 결과, 만든 산출물, 해결한 오류, 토의에서 나온 핵심 의견"></textarea>
+          </div>
+          <div class="wide">
+            <label for="learningText">4. 새롭게 알게 된 점과 생각의 변화 <span class="required">*</span></label>
+            <textarea id="learningText" placeholder="예: 새로 이해한 개념, 어려웠던 점, 해결 과정, 활동 전후로 달라진 생각"></textarea>
+          </div>
+          <div class="wide">
+            <label for="growthText">5. 드러난 태도·역량 또는 협업 과정</label>
+            <textarea id="growthText" placeholder="예: 끈기 있게 수정한 과정, 친구와 역할을 나눈 방식, 질문하고 보완한 태도, 자료를 비판적으로 확인한 경험"></textarea>
+          </div>
+          <div class="wide">
+            <label for="careerText">6. 진로 또는 교과와의 연결 <span class="required">*</span></label>
+            <textarea id="careerText" placeholder="예: 관심 학과, 직업, 교과 개념, 앞으로 더 탐구하고 싶은 분야와 연결"></textarea>
+          </div>
+          <div class="wide">
+            <label for="followupText">7. 후속 노력 또는 확장 활동</label>
+            <textarea id="followupText" placeholder="예: 관련 도서·자료 탐색, 추가 실험, 발표 준비, 친구와의 토론, 다음 활동 계획"></textarea>
+          </div>
+        </div>
+        <div class="submission-meter">
+          <div class="meter-top">
+            <strong id="submitReadyText">발송 가능 여부 확인 중</strong>
+            <span id="totalTextCount">0 / 250자</span>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="progressBar" class="meter-fill"></div>
+          </div>
+          <p class="hint">
+            발송하려면 별표가 있는 필수 문항을 모두 쓰고, 작성 내용 전체가 최소 250자 이상이어야 합니다. 500자 이상 쓰면 선생님이 생활기록부 문장으로 다듬기 더 좋습니다.
+          </p>
+        </div>
+        <div class="row-actions">
+          <button id="saveDraftBtn" type="button" class="btn-light">임시저장</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>저장 및 제출</h3>
+        <p class="hint">
+          작성 내용은 입력할 때마다 자동 임시저장됩니다. 자동저장은 현재 사용하는 기기와 브라우저에 남으며, 새로고침하거나 활동·기록 영역을 바꾸어도 최대한 유지됩니다.
+        </p>
+        <div class="warning">
+          다른 기기, 다른 브라우저, 시크릿 모드에서는 이어서 작성할 수 없습니다. 제출 전에는 필요하면 문서 파일 저장 또는 텍스트 파일 저장을 눌러 개인 백업을 남겨 주세요.
+        </div>
+        <div class="submit-wait-notice">
+          중요: 선생님께 발송을 누른 뒤에는 완료 문구가 뜰 때까지 창을 닫거나 새로고침하지 마세요.
+          <span>구글 드라이브와 수합현황표에 저장되는 동안 보통 10~20초 정도 걸릴 수 있습니다.</span>
+        </div>
+        <div id="qualityHint" class="warning hidden"></div>
+        <input id="finalText" type="hidden">
+        <span id="charCount" class="hidden">0자</span>
+        <div class="row-actions">
+          <button id="downloadDocBtn" type="button" class="btn-light">문서 파일 저장</button>
+          <button id="downloadTxtBtn" type="button" class="btn-light">텍스트 파일 저장</button>
+          <button id="importTxtBtn" type="button" class="btn-light">텍스트 파일 불러오기</button>
+          <button id="submitBtn" type="button" class="btn-primary">선생님께 발송</button>
+          <button id="resetBtn" type="button" class="btn-danger">현재 학생 작성칸 비우기</button>
+        </div>
+        <input id="importFileInput" class="hidden" type="file" accept=".txt,.json,text/plain,application/json">
+        <p id="submitMessage" class="hint"></p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbxgj4TnONNHg5UjOPiDEqSeomOJCNFVrO8DbTK6p8XrYI-NiVSkLS0gqyojkBvqDbEO/exec";
+    const APP_VERSION = "2026.07.01-collector-v1";
+    const STORAGE_KEY = "saenggibu_activity_collector_2026_v1";
+    const LAST_STUDENT_KEY = "saenggibu_activity_collector_last_student";
+    const ENDPOINT_KEY = "saenggibu_activity_collector_endpoint";
+    const SNAPSHOT_KEY = "saenggibu_activity_collector_snapshots_2026_v1";
+    const EMERGENCY_KEY = "saenggibu_activity_collector_emergency_2026_v1";
+    const MIN_SUBMIT_CHARS = 250;
+    const RECOMMENDED_CHARS = 500;
+    const MAX_SNAPSHOTS_PER_STUDENT = 20;
+    const CUSTOM_ACTIVITY_ID = "custom_activity";
+
+    const CUSTOM_ACTIVITY = {
+      id: CUSTOM_ACTIVITY_ID,
+      name: "기타(추가로 진행한 활동)",
+      department: "학생 직접 입력",
+      month: "직접 입력",
+      audience: "해당 학생",
+      intro: "목록에 없는 학교 활동을 직접 입력하는 항목입니다. 실제 활동명, 활동 날짜나 기간, 어떤 역할로 참여했는지를 작성 내용에 구체적으로 적어 주세요.",
+      recordTypes: ["자율활동", "진로활동", "동아리활동", "개인세부특기사항"],
+      period: "직접 입력",
+      example: "활동명만 적지 말고, 왜 참여했는지, 어떤 역할을 맡았는지, 실제로 수행한 과정과 배운 점을 구체적으로 쓰면 좋습니다."
+    };
+
+    const RECORD_TYPE_GUIDES = {
+      "진로활동": {
+        title: "진로활동으로 쓸 때 떠올릴 내용",
+        description: "이 활동이 내 관심 학과, 직업, 전공 분야, 앞으로의 탐구 계획과 어떻게 연결되는지를 중심으로 적어 주세요.",
+        ideas: [
+          "활동 전부터 궁금했던 진로 질문이나 관심 분야",
+          "강의, 실습, 탐구 중 진로와 연결해 새롭게 이해한 내용",
+          "나의 강점, 부족한 점, 앞으로 더 배우고 싶은 내용",
+          "활동 이후 찾아본 자료, 관련 학과·직업·교과와의 연결"
+        ]
+      },
+      "자율활동": {
+        title: "자율활동으로 쓸 때 떠올릴 내용",
+        description: "학교 공동체 안에서 내가 어떻게 참여했고, 맡은 역할을 어떻게 수행했으며, 어떤 태도와 역량이 드러났는지를 적어 주세요.",
+        ideas: [
+          "학급, 모둠, 행사 안에서 맡은 역할과 실제 행동",
+          "친구들과 협력하거나 의견을 조율한 과정",
+          "문제가 생겼을 때 해결하거나 보완한 장면",
+          "책임감, 공동체 의식, 자기관리, 문제 해결력이 드러난 부분"
+        ]
+      },
+      "동아리활동": {
+        title: "동아리활동으로 쓸 때 떠올릴 내용",
+        description: "동아리나 부스 활동에서 준비, 운영, 설명, 제작, 발표 과정에 어떻게 참여했는지를 구체적으로 적어 주세요.",
+        ideas: [
+          "부스, 발표, 실험, 시연, 설명에서 내가 담당한 부분",
+          "자료를 만들거나 개념을 쉽게 설명하기 위해 준비한 내용",
+          "관람객이나 친구의 질문에 답하며 보완한 점",
+          "동아리 활동을 통해 키운 협업, 소통, 탐구 역량"
+        ]
+      },
+      "개인세부특기사항": {
+        title: "개인세부특기사항으로 쓸 때 떠올릴 내용",
+        description: "개인 프로젝트나 교과 관련 탐구에서 주제 선정, 자료 분석, 개념 이해, 결과 정리 과정을 자세히 적어 주세요.",
+        ideas: [
+          "내가 선택한 주제와 그 주제를 고른 이유",
+          "활용한 교과 개념, 자료, 실험, 분석 방법",
+          "탐구 과정에서 어려웠던 점과 해결한 방법",
+          "탐구 결과를 통해 알게 된 점과 더 확장하고 싶은 질문"
+        ]
+      }
+    };
+
+    const ACTIVITIES = [
+      {
+        id: "ai_robot_camp",
+        name: "AI 로봇 캠프",
+        department: "정보과",
+        month: "5월",
+        audience: "1, 2, 3학년 중 희망자",
+        intro: "최신 로봇 산업의 동향과 창업, 회로 설계를 직접 수행하며 AI 로봇 산업에 관한 이해를 높임. LLM 연구 동향을 이해하고 관련 실습을 통해 AI 기반의 진로 역량을 강화함.",
+        recordTypes: ["진로활동", "자율활동"],
+        period: "2026.5.20.",
+        example: "로봇 이동 방식이나 회로 설계 실습에서 맡은 역할, 오류를 확인하고 해결한 과정, AI와 로봇 산업을 자신의 진로 관심과 연결한 점을 쓰면 좋습니다."
+      },
+      {
+        id: "green_nature",
+        name: "2026 Green 자연탐사",
+        department: "창의융합부",
+        month: "5월",
+        audience: "전교생",
+        intro: "R&E 중심 수학, 과학, 정보 주제를 선정한 뒤 현장 탐구활동을 진행함.",
+        recordTypes: ["자율활동"],
+        period: "2026.5.18.",
+        example: "탐구 주제 선정 이유, 관찰하거나 측정한 내용, 현장에서 발견한 문제를 자료로 해석한 과정을 구체적으로 쓰면 좋습니다."
+      },
+      {
+        id: "weekend_science",
+        name: "주말과학교실",
+        department: "창의융합부",
+        month: "5월, 7월",
+        audience: "1, 2, 3학년 중 희망자",
+        intro: "주말 충남과학교육원 내원 관람객인 초·중학생을 대상으로 수학, 과학, 정보 부스를 운영함.",
+        recordTypes: ["동아리활동"],
+        period: "2026.05.16. / 2026.05.17. / 2026.07.11. / 2026.07.12.",
+        example: "부스에서 설명한 개념, 초·중학생의 눈높이에 맞게 바꾼 설명 방식, 운영 중 생긴 문제를 해결한 경험을 쓰면 좋습니다."
+      },
+      {
+        id: "science_equipment_fair",
+        name: "제31회 과학기기설명회",
+        department: "창의융합부",
+        month: "6월",
+        audience: "전교생",
+        intro: "수학, 과학, 정보 부스를 운영하며 과학기기와 탐구 내용을 설명함.",
+        recordTypes: ["동아리활동"],
+        period: "2026.6.6.",
+        example: "설명한 과학기기나 원리, 관람객의 질문에 답하기 위해 준비한 내용, 설명 후 스스로 보완한 점을 쓰면 좋습니다."
+      },
+      {
+        id: "ai_coding_camp",
+        name: "AI 코딩 캠프",
+        department: "정보과",
+        month: "5~6월",
+        audience: "1, 2학년 중 희망자",
+        intro: "알고리즘 기반 문제 해결을 통해 컴퓨팅 사고력을 증진함.",
+        recordTypes: ["진로활동", "자율활동"],
+        period: "확인 필요",
+        example: "해결한 알고리즘 문제, 막혔던 조건을 분석한 과정, 코딩 경험이 정보 분야 진로 관심에 어떤 영향을 주었는지 쓰면 좋습니다."
+      },
+      {
+        id: "art_science_odyssey",
+        name: "아트 앤 사이언스 창의융합 오디세이",
+        department: "과학정보부",
+        month: "5월",
+        audience: "2, 3학년 중 희망자",
+        intro: "올해의 창의융합인들의 주요 업적과 인문학 및 과학기술의 통섭을 바탕으로 개인별 프로젝트를 진행함.",
+        recordTypes: ["개인세부특기사항"],
+        period: "2026.05.06.-2026.05.14.",
+        example: "인문학과 과학기술을 연결해 정한 개인 프로젝트 주제, 참고한 사례, 융합적 관점이 생긴 과정을 쓰면 좋습니다."
+      },
+      {
+        id: "epsilon_delta",
+        name: "엠실론 델타 탐구 역량 키움 캠프",
+        department: "과학정보부",
+        month: "5월",
+        audience: "1, 2학년 전체 / 3학년 중 희망자",
+        intro: "탐구역량 함양을 위한 학과별 실험 실습 프로그램.",
+        recordTypes: ["진로활동"],
+        period: "2026.05.19.-2026.05.21.",
+        example: "참여한 학과별 실험, 변인 통제나 결과 해석 과정, 전공 분야를 이해하게 된 지점을 쓰면 좋습니다."
+      },
+      {
+        id: "book_festival",
+        name: "2026학년도 북 페스티벌 '함께 봄'",
+        department: "국어과",
+        month: "5월",
+        audience: "전교생",
+        intro: "독서 후 깨달음, 생각의 변화, 자신만의 질문과 답 등을 발표하는 활동.",
+        recordTypes: ["자율활동", "진로활동"],
+        period: "2026.5.19.",
+        example: "읽은 책이나 주제, 발표한 질문, 독서 전후로 달라진 생각과 진로 관심으로 이어진 부분을 쓰면 좋습니다."
+      },
+      {
+        id: "career_lecture_alumni",
+        name: "2026 이공계 맞춤형 진로특강(선배와의 만남)",
+        department: "3학년부",
+        month: "5월",
+        audience: "전교생",
+        intro: "졸업생과 교수님의 다양한 진로 관련 특강을 통해 거리와 차원에 관한 내용을 접함.",
+        recordTypes: ["자율활동", "진로활동"],
+        period: "2026.5.14.",
+        example: "강연에서 인상 깊었던 개념이나 진로 조언, 자신의 학습 계획이나 전공 이해에 반영한 점을 쓰면 좋습니다."
+      },
+      {
+        id: "math_ambassador",
+        name: "수학 엠베서더 특강",
+        department: "수학과",
+        month: "5월",
+        audience: "전교생",
+        intro: "거리와 차원을 주제로 한 수학 특강.",
+        recordTypes: ["자율활동", "진로활동"],
+        period: "2026.5.19.",
+        example: "거리와 차원 개념을 어떻게 이해했는지, 수학적 사고가 실제 문제나 진로와 연결된다고 느낀 점을 쓰면 좋습니다."
+      },
+      {
+        id: "statistics_poster",
+        name: "교내 수학 통계포스터 대회",
+        department: "수학과",
+        month: "7월",
+        audience: "1, 2, 3학년 중 희망자",
+        intro: "실생활과 관련된 통계 포스터를 제작하고 발표함.",
+        recordTypes: ["자율활동", "진로활동"],
+        period: "2026.7.6.",
+        example: "선정한 실생활 자료, 통계 그래프나 분석 방법, 발표 과정에서 자료 해석의 한계를 깨달은 점을 쓰면 좋습니다."
+      },
+      {
+        id: "math_research_festival",
+        name: "수학자율과제연구 페스티벌 대회",
+        department: "수학과",
+        month: "7월",
+        audience: "1, 2, 3학년 중 희망자",
+        intro: "수학 관련 주제를 탐구하고 발표함.",
+        recordTypes: ["자율활동", "진로활동"],
+        period: "2026.6.1.-2026.7.16.",
+        example: "탐구 질문, 사용한 수학 개념, 풀이 또는 증명 과정, 발표 후 보완한 점을 쓰면 좋습니다."
+      },
+      {
+        id: "career_data_analysis_0510",
+        name: "진로개척프로그램(코딩, 지역사회문제해결을 위한 데이터분석) 5월 10일",
+        department: "3학년부",
+        month: "5월 10일",
+        audience: "3학년 희망자",
+        intro: "지역사회 문제 해결을 위한 코딩 및 데이터분석 수업에 참여함.",
+        recordTypes: ["자율활동", "진로활동"],
+        period: "확인 필요",
+        example: "다룬 데이터나 지역사회 문제, 분석 과정에서 사용한 도구, 코딩과 사회문제 해결을 연결한 생각을 쓰면 좋습니다."
+      },
+      {
+        id: "sports_day",
+        name: "스포츠한마음올림픽",
+        department: "확인 필요",
+        month: "5월 15일",
+        audience: "전교생",
+        intro: "체육대회 활동에 참여함.",
+        recordTypes: ["자율활동"],
+        period: "확인 필요",
+        example: "경기 참여, 응원, 운영 보조, 학급 협력 과정에서 맡은 역할과 공동체 의식이 드러나는 장면을 쓰면 좋습니다."
+      },
+      {
+        id: "career_data_analysis_0517",
+        name: "진로개척프로그램(코딩, 지역사회문제해결을 위한 데이터분석) 5월 17일",
+        department: "3학년부",
+        month: "5월 17일",
+        audience: "3학년 희망자",
+        intro: "지역사회 문제 해결을 위한 코딩 및 데이터분석 수업에 참여함.",
+        recordTypes: ["자율활동", "진로활동"],
+        period: "확인 필요",
+        example: "분석한 데이터, 코딩 과정에서 발견한 오류와 해결 방법, 데이터가 의사결정에 주는 의미를 쓰면 좋습니다."
+      },
+      {
+        id: "eoullim_club",
+        name: "어울림한마당(자율동아리)",
+        department: "확인 필요",
+        month: "5월 20일",
+        audience: "전교생",
+        intro: "자율동아리 활동을 공유하고 참여하는 학교 행사.",
+        recordTypes: ["자율활동"],
+        period: "확인 필요",
+        example: "동아리에서 소개한 내용, 부스나 발표 운영 역할, 다른 동아리 활동을 보며 얻은 배움이나 공동체 참여 경험을 쓰면 좋습니다."
+      },
+      {
+        id: "spring_camp_grade3",
+        name: "3학년 봄명캠프",
+        department: "3학년부",
+        month: "5월 31일",
+        audience: "3학년",
+        intro: "3학년 대상 학교 캠프 활동.",
+        recordTypes: ["자율활동"],
+        period: "확인 필요",
+        example: "캠프에서 참여한 프로그램, 학급 또는 모둠 활동에서 맡은 역할, 자기관리나 공동체 역량이 드러난 장면을 쓰면 좋습니다."
+      }
+    ];
+
+    const els = {};
+    const fields = ["purposeText", "actionText", "evidenceText", "learningText", "growthText", "careerText", "followupText"];
+    let saveTimer = null;
+    let currentState = emptyState();
+
+    function emptyState() {
+      return {
+        studentId: "",
+        studentName: "",
+        activityId: "",
+        customActivityName: "",
+        recordType: "",
+        purposeText: "",
+        actionText: "",
+        evidenceText: "",
+        learningText: "",
+        growthText: "",
+        careerText: "",
+        followupText: "",
+        finalText: "",
+        lastSavedAt: "",
+        lastSubmittedAt: ""
+      };
+    }
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function init() {
+      [
+        "saveStatus", "teacherSettings", "endpointInput", "saveEndpointBtn", "clearEndpointBtn",
+        "studentIdInput", "studentNameInput", "activitySelect", "customActivityWrap", "customActivityNameInput", "recordTypeSelect",
+        "studentClass", "recordTypeGuide", "recordTypeTitle", "recordTypeDescription", "recordTypeIdeas",
+        "activityPanel", "activityIntro", "activityExample",
+        "activityDept", "activityMonth", "activityAudience", "activityPeriod",
+        "purposeText", "actionText", "evidenceText", "learningText", "growthText", "careerText", "followupText",
+        "saveDraftBtn", "finalText", "charCount", "totalTextCount", "submitReadyText", "progressBar", "qualityHint",
+        "downloadDocBtn", "downloadTxtBtn", "importTxtBtn", "importFileInput", "submitBtn",
+        "resetBtn", "submitMessage"
+      ].forEach((id) => {
+        els[id] = $(id);
+      });
+
+      renderActivityOptions();
+      restoreEndpoint();
+      applyTeacherSettingsVisibility();
+      bindEvents();
+
+      const lastStudentId = localStorage.getItem(LAST_STUDENT_KEY) || "";
+      if (lastStudentId) {
+        loadDraftForStudent(lastStudentId);
+      } else {
+        renderState();
+      }
+    }
+
+    function bindEvents() {
+      els.studentIdInput.addEventListener("input", () => {
+        const normalized = normalizeStudentId(els.studentIdInput.value);
+        if (els.studentIdInput.value !== normalized) {
+          els.studentIdInput.value = normalized;
+        }
+        const previousCompleteId = currentState.studentId && currentState.studentId.length === 4 ? currentState.studentId : "";
+        currentState.studentId = normalized;
+        els.studentClass.value = normalized.length === 4 ? getClassName(normalized) : "";
+        updateQualityHint();
+        if (normalized.length === 4 && normalized !== previousCompleteId) {
+          loadDraftForStudent(normalized, collectStateFromScreen());
+        } else {
+          saveDraft(collectStateFromScreen());
+        }
+      });
+
+      els.studentNameInput.addEventListener("input", () => {
+        currentState.studentName = els.studentNameInput.value.trim();
+        updateQualityHint();
+        saveDraft(collectStateFromScreen());
+      });
+
+      els.activitySelect.addEventListener("change", () => {
+        saveDraft(collectStateFromScreen());
+        currentState = collectStateFromScreen();
+        currentState.activityId = els.activitySelect.value;
+        const activity = getActivity(currentState.activityId);
+        currentState.recordType = activity ? activity.recordTypes[0] : "";
+        renderRecordTypeOptions(activity);
+        renderCustomActivityField();
+        renderActivityDetails(activity);
+        renderRecordTypeGuide();
+        updatePlaceholders(activity);
+        saveDraft(collectStateFromScreen());
+      });
+
+      els.customActivityNameInput.addEventListener("input", () => {
+        currentState.customActivityName = els.customActivityNameInput.value.trim();
+        renderActivityDetails(getActivity(els.activitySelect.value));
+        renderRecordTypeGuide();
+        updatePlaceholders(getActivity(els.activitySelect.value));
+        updateQualityHint();
+        saveDraft(collectStateFromScreen());
+      });
+
+      els.recordTypeSelect.addEventListener("change", () => {
+        saveDraft(collectStateFromScreen());
+        currentState = collectStateFromScreen();
+        currentState.recordType = els.recordTypeSelect.value;
+        renderRecordTypeGuide();
+        saveDraft(collectStateFromScreen());
+      });
+
+      fields.forEach((fieldId) => {
+        els[fieldId].addEventListener("input", () => {
+          currentState[fieldId] = els[fieldId].value;
+          updateQualityHint();
+          updateCharCount();
+          saveDraft(collectStateFromScreen());
+        });
+      });
+
+      els.saveDraftBtn.addEventListener("click", () => {
+        refreshFinalText();
+        saveDraft(collectStateFromScreen(), true);
+      });
+
+      els.downloadDocBtn.addEventListener("click", () => downloadDocument("doc"));
+      els.downloadTxtBtn.addEventListener("click", () => downloadDocument("txt"));
+      els.importTxtBtn.addEventListener("click", () => {
+        els.importFileInput.value = "";
+        els.importFileInput.click();
+      });
+      els.importFileInput.addEventListener("change", importSavedFile);
+      els.submitBtn.addEventListener("click", submitToTeacher);
+      els.resetBtn.addEventListener("click", resetCurrentDraft);
+
+      els.saveEndpointBtn.addEventListener("click", () => {
+        localStorage.setItem(ENDPOINT_KEY, els.endpointInput.value.trim());
+        setStatus("수합 주소가 저장되었습니다.", "strong");
+      });
+
+      els.clearEndpointBtn.addEventListener("click", () => {
+        els.endpointInput.value = "";
+        localStorage.removeItem(ENDPOINT_KEY);
+        setStatus("수합 주소를 지웠습니다.", "");
+      });
+
+      window.addEventListener("beforeunload", () => {
+        saveDraft(collectStateFromScreen());
+      });
+
+      window.addEventListener("pagehide", () => {
+        saveDraft(collectStateFromScreen());
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+          saveDraft(collectStateFromScreen());
+        }
+      });
+
+      setInterval(() => {
+        saveDraft(collectStateFromScreen());
+      }, 5000);
+    }
+
+    function renderActivityOptions() {
+      const options = ACTIVITIES.concat([CUSTOM_ACTIVITY]);
+      els.activitySelect.innerHTML = '<option value="">활동을 선택하세요</option>' + options.map((activity) => {
+        return `<option value="${escapeHtml(activity.id)}">${escapeHtml(activity.name)}</option>`;
+      }).join("");
+    }
+
+    function renderRecordTypeOptions(activity) {
+      if (!activity) {
+        els.recordTypeSelect.innerHTML = '<option value="">활동을 먼저 선택하세요</option>';
+        renderRecordTypeGuide();
+        return;
+      }
+      els.recordTypeSelect.innerHTML = activity.recordTypes.map((type) => {
+        return `<option value="${escapeHtml(type)}">${escapeHtml(type)}</option>`;
+      }).join("");
+      els.recordTypeSelect.value = currentState.recordType || activity.recordTypes[0];
+    }
+
+    function renderState() {
+      const activity = getActivity(currentState.activityId);
+      els.studentIdInput.value = currentState.studentId || "";
+      els.studentNameInput.value = currentState.studentName || "";
+      els.activitySelect.value = currentState.activityId || "";
+      els.customActivityNameInput.value = currentState.customActivityName || "";
+      renderRecordTypeOptions(activity);
+      els.recordTypeSelect.value = currentState.recordType || (activity ? activity.recordTypes[0] : "");
+      els.studentClass.value = currentState.studentId && currentState.studentId.length === 4 ? getClassName(currentState.studentId) : "";
+      fields.forEach((fieldId) => {
+        els[fieldId].value = currentState[fieldId] || "";
+      });
+      els.finalText.value = currentState.finalText || "";
+      renderCustomActivityField();
+      renderActivityDetails(activity);
+      renderRecordTypeGuide();
+      updatePlaceholders(activity);
+      updateCharCount();
+      updateQualityHint();
+    }
+
+    function renderActivityDetails(activity) {
+      if (!activity) {
+        els.activityPanel.classList.add("hidden");
+        return;
+      }
+      els.activityPanel.classList.remove("hidden");
+      if (isCustomActivityId(activity.id)) {
+        const customName = getCustomActivityName();
+        els.activityIntro.textContent = customName
+          ? `${customName}에 대해 직접 작성합니다. 활동 날짜, 참여 방식, 맡은 역할, 결과나 배운 점을 아래 문항에 구체적으로 적어 주세요.`
+          : activity.intro;
+        els.activityExample.textContent = customName
+          ? `${customName}에서 맡은 역할, 실제로 한 일, 기억나는 장면, 활동을 통해 배운 점과 진로·교과 연결을 쓰면 좋습니다.`
+          : activity.example;
+      } else {
+        els.activityIntro.textContent = activity.intro;
+        els.activityExample.textContent = activity.example;
+      }
+      els.activityDept.textContent = activity.department;
+      els.activityMonth.textContent = activity.month;
+      els.activityAudience.textContent = activity.audience;
+      els.activityPeriod.textContent = activity.period;
+    }
+
+    function renderCustomActivityField() {
+      const isCustom = isCustomActivityId(els.activitySelect.value);
+      els.customActivityWrap.classList.toggle("hidden", !isCustom);
+    }
+
+    function renderRecordTypeGuide() {
+      const recordType = els.recordTypeSelect.value;
+      const activity = getActivity(els.activitySelect.value);
+      const guide = RECORD_TYPE_GUIDES[recordType];
+
+      if (!recordType || !guide) {
+        els.recordTypeGuide.classList.add("hidden");
+        els.recordTypeTitle.textContent = "";
+        els.recordTypeDescription.textContent = "";
+        els.recordTypeIdeas.innerHTML = "";
+        return;
+      }
+
+      const activityName = getSelectedActivityName(collectStateFromScreen());
+      els.recordTypeGuide.classList.remove("hidden");
+      els.recordTypeTitle.textContent = `${guide.title} - ${activityName}`;
+      els.recordTypeDescription.textContent = guide.description;
+      els.recordTypeIdeas.innerHTML = guide.ideas.map((idea) => `<li>${escapeHtml(idea)}</li>`).join("");
+    }
+
+    function updatePlaceholders(activity) {
+      if (!activity) return;
+      const activityName = getSelectedActivityName(collectStateFromScreen());
+      els.purposeText.placeholder = `예: ${activityName}에 참여한 이유, 관심을 갖게 된 계기, 해결하거나 알아보고 싶었던 질문`;
+      els.actionText.placeholder = `예: ${activityName}에서 내가 맡은 역할, 직접 수행한 과정, 조사·실습·발표·운영한 내용`;
+      els.evidenceText.placeholder = "예: 기억나는 질문, 사용한 자료, 만든 결과물, 발표한 내용, 해결한 오류나 어려웠던 장면";
+      els.learningText.placeholder = `예: ${activityName}을 통해 새롭게 이해한 개념, 생각이 달라진 지점, 배운 점`;
+      els.growthText.placeholder = "예: 끈기, 협업, 책임감, 비판적 사고, 의사소통, 문제 해결력이 드러난 과정";
+      els.careerText.placeholder = "예: 관심 학과·직업·교과 개념과 연결한 점, 앞으로 더 배우고 싶은 내용";
+      els.followupText.placeholder = "예: 추가 자료 조사, 관련 도서 탐색, 다음 탐구 계획, 활동 후 보완한 점";
+    }
+
+    function restoreEndpoint() {
+      const params = new URLSearchParams(window.location.search);
+      const endpointFromUrl = params.get("endpoint") || params.get("url");
+      if (endpointFromUrl) {
+        localStorage.setItem(ENDPOINT_KEY, endpointFromUrl);
+      }
+      const saved = localStorage.getItem(ENDPOINT_KEY);
+      els.endpointInput.value = endpointFromUrl || saved || DEFAULT_ENDPOINT_URL;
+    }
+
+    function applyTeacherSettingsVisibility() {
+      const params = new URLSearchParams(window.location.search);
+      const teacherMode = params.get("teacher") === "1" || params.get("admin") === "1";
+      if (teacherMode) {
+        els.teacherSettings.classList.remove("hidden");
+        els.teacherSettings.open = true;
+      }
+    }
+
+    function loadDraftForStudent(studentId, fallbackState) {
+      const drafts = readDrafts();
+      const saved = drafts[studentId];
+      const fallbackHasContent = fallbackState && hasContent(fallbackState);
+      if (saved) {
+        currentState = fallbackHasContent
+          ? mergeDraftStates(saved, fallbackState, studentId)
+          : { ...emptyState(), ...saved, studentId };
+      } else if (fallbackHasContent) {
+        currentState = { ...emptyState(), ...fallbackState, studentId };
+      } else {
+        currentState = { ...emptyState(), studentId };
+      }
+      localStorage.setItem(LAST_STUDENT_KEY, studentId);
+      renderState();
+      saveDraft(currentState);
+    }
+
+    function readDrafts() {
+      return readJsonFromStorage(STORAGE_KEY, {});
+    }
+
+    function writeDrafts(drafts) {
+      safeSetLocalStorage(STORAGE_KEY, JSON.stringify(drafts));
+    }
+
+    function readSnapshots() {
+      return readJsonFromStorage(SNAPSHOT_KEY, {});
+    }
+
+    function writeSnapshots(snapshots) {
+      safeSetLocalStorage(SNAPSHOT_KEY, JSON.stringify(snapshots));
+    }
+
+    function readJsonFromStorage(key, fallback) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
+      } catch (error) {
+        return fallback;
+      }
+    }
+
+    function safeSetLocalStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch (error) {
+        try {
+          sessionStorage.setItem(key, value);
+        } catch (sessionError) {
+          return false;
+        }
+        return false;
+      }
+    }
+
+    function collectStateFromScreen() {
+      return {
+        ...currentState,
+        studentId: normalizeStudentId(els.studentIdInput.value),
+        studentName: els.studentNameInput.value.trim(),
+        activityId: els.activitySelect.value,
+        customActivityName: els.customActivityNameInput.value.trim(),
+        recordType: els.recordTypeSelect.value,
+        purposeText: els.purposeText.value,
+        actionText: els.actionText.value,
+        evidenceText: els.evidenceText.value,
+        learningText: els.learningText.value,
+        growthText: els.growthText.value,
+        careerText: els.careerText.value,
+        followupText: els.followupText.value,
+        finalText: els.finalText.value || ""
+      };
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveDraft(collectStateFromScreen());
+      }, 350);
+    }
+
+    function saveDraft(state, showMessage) {
+      const nextState = state || collectStateFromScreen();
+      currentState = { ...emptyState(), ...nextState, lastSavedAt: new Date().toISOString() };
+      writeEmergencyDraft(currentState);
+      if (!currentState.studentId) {
+        setStatus("학번 입력 후 자동 저장됩니다.", "");
+        return;
+      }
+      const drafts = readDrafts();
+      drafts[currentState.studentId] = currentState;
+      writeDrafts(drafts);
+      writeSnapshot(currentState);
+      safeSetLocalStorage(LAST_STUDENT_KEY, currentState.studentId);
+      const time = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      setStatus(showMessage ? `임시저장 완료 ${time}` : `자동 저장 완료 ${time}`, "strong");
+    }
+
+    function writeEmergencyDraft(state) {
+      const emergencyState = { ...emptyState(), ...state, lastSavedAt: state.lastSavedAt || new Date().toISOString() };
+      safeSetLocalStorage(EMERGENCY_KEY, JSON.stringify(emergencyState));
+    }
+
+    function writeSnapshot(state) {
+      if (!state.studentId || !hasContent(state)) return;
+      const snapshots = readSnapshots();
+      const list = Array.isArray(snapshots[state.studentId]) ? snapshots[state.studentId] : [];
+      list.unshift({ ...state, snapshotAt: new Date().toISOString() });
+      snapshots[state.studentId] = list.slice(0, MAX_SNAPSHOTS_PER_STUDENT);
+      writeSnapshots(snapshots);
+    }
+
+    function mergeDraftStates(saved, fallbackState, studentId) {
+      const merged = { ...emptyState(), ...saved, studentId };
+      const overlay = fallbackState || {};
+      ["studentName", "activityId", "customActivityName", "recordType", ...fields, "finalText"].forEach((key) => {
+        if (typeof overlay[key] === "string" && overlay[key].trim()) {
+          merged[key] = overlay[key];
+        }
+      });
+      merged.studentId = studentId;
+      merged.lastSavedAt = new Date().toISOString();
+      return merged;
+    }
+
+    function setStatus(message, strongMode) {
+      els.saveStatus.innerHTML = strongMode ? `<strong>${escapeHtml(message)}</strong>` : escapeHtml(message);
+    }
+
+    function refreshFinalText() {
+      const state = collectStateFromScreen();
+      const finalText = buildSummaryText(state);
+      els.finalText.value = finalText;
+      currentState = { ...state, finalText };
+      updateCharCount();
+      return finalText;
+    }
+
+    function buildSummaryText(state) {
+      const activityName = getSelectedActivityName(state);
+      const purpose = cleanSentence(state.purposeText);
+      const action = cleanSentence(state.actionText);
+      const evidence = cleanSentence(state.evidenceText);
+      const learning = cleanSentence(state.learningText);
+      const growth = cleanSentence(state.growthText);
+      const career = cleanSentence(state.careerText);
+      const followup = cleanSentence(state.followupText);
+      const parts = [];
+
+      if (purpose) parts.push(`${activityName}에 참여하며 ${purpose}`);
+      if (action) parts.push(`활동 과정에서 ${action}`);
+      if (evidence) parts.push(`특히 ${evidence}`);
+      if (learning) parts.push(`이를 통해 ${learning}`);
+      if (growth) parts.push(`또한 ${growth}`);
+      if (career) parts.push(`이 경험을 바탕으로 ${career}`);
+      if (followup) parts.push(`이후 ${followup}`);
+
+      return parts.map(ensurePeriod).join(" ");
+    }
+
+    function getRequiredMissingItems() {
+      const missing = [];
+      const studentId = normalizeStudentId(els.studentIdInput.value);
+
+      if (!studentId) missing.push("학번");
+      if (studentId.length > 0 && studentId.length < 4) missing.push("4자리 학번");
+      if (!els.studentNameInput.value.trim()) missing.push("이름");
+      if (!els.activitySelect.value) missing.push("활동");
+      if (isCustomActivityId(els.activitySelect.value) && !els.customActivityNameInput.value.trim()) missing.push("기타 활동명");
+      if (!els.recordTypeSelect.value) missing.push("기록 영역");
+      if (!els.purposeText.value.trim()) missing.push("참여 동기");
+      if (!els.actionText.value.trim()) missing.push("수행 과정");
+      if (!els.evidenceText.value.trim()) missing.push("구체 장면");
+      if (!els.learningText.value.trim()) missing.push("배운 점");
+      if (!els.careerText.value.trim()) missing.push("진로·교과 연결");
+
+      return missing;
+    }
+
+    function getBodyLength(state) {
+      const source = state || collectStateFromScreen();
+      return [
+        source.purposeText,
+        source.actionText,
+        source.evidenceText,
+        source.learningText,
+        source.growthText,
+        source.careerText,
+        source.followupText
+      ].join("").trim().length;
+    }
+
+    function updateCharCount() {
+      const count = getBodyLength();
+      const progress = Math.min(100, Math.round((count / MIN_SUBMIT_CHARS) * 100));
+      const requiredMissing = getRequiredMissingItems().length > 0;
+      const ready = count >= MIN_SUBMIT_CHARS && !requiredMissing;
+
+      els.charCount.textContent = `${count}자`;
+      els.totalTextCount.textContent = `${count} / ${MIN_SUBMIT_CHARS}자`;
+      els.progressBar.style.width = `${progress}%`;
+      els.progressBar.classList.toggle("ready", ready);
+
+      if (ready && count >= RECOMMENDED_CHARS) {
+        els.submitReadyText.textContent = "발송 가능: 충분히 자세하게 작성했습니다";
+      } else if (ready) {
+        els.submitReadyText.textContent = "발송 가능: 최소 기준을 충족했습니다";
+      } else if (requiredMissing) {
+        els.submitReadyText.textContent = "필수 문항을 먼저 채워 주세요";
+      } else {
+        els.submitReadyText.textContent = `아직 ${MIN_SUBMIT_CHARS - count}자 더 필요합니다`;
+      }
+    }
+
+    function updateQualityHint() {
+      updateCharCount();
+      const missing = getRequiredMissingItems();
+      if (missing.length) {
+        els.qualityHint.classList.remove("hidden");
+        els.qualityHint.textContent = `확인 필요: ${missing.join(", ")} 항목을 보완하면 제출 자료로 더 안정적입니다.`;
+      } else {
+        els.qualityHint.classList.add("hidden");
+        els.qualityHint.textContent = "";
+      }
+    }
+
+    function validateForOutput() {
+      refreshFinalText();
+      currentState = collectStateFromScreen();
+      currentState.finalText = els.finalText.value;
+      const errors = [];
+      if (!currentState.studentId) errors.push("학번을 입력하세요.");
+      if (currentState.studentId && currentState.studentId.length !== 4) errors.push("학번은 4자리로 입력하세요.");
+      if (!currentState.studentName) errors.push("이름을 입력하세요.");
+      if (!currentState.activityId) errors.push("참여 활동을 선택하세요.");
+      if (isCustomActivityId(currentState.activityId) && !currentState.customActivityName) errors.push("기타 활동명을 입력하세요.");
+      if (!currentState.recordType) errors.push("기록 영역을 선택하세요.");
+      if (!currentState.purposeText.trim()) errors.push("참여 동기와 주제 선택 이유를 작성하세요.");
+      if (!currentState.actionText.trim()) errors.push("내가 맡은 역할과 실제 수행 과정을 작성하세요.");
+      if (!currentState.evidenceText.trim()) errors.push("기억나는 구체 장면·자료·결과를 작성하세요.");
+      if (!currentState.learningText.trim()) errors.push("새롭게 알게 된 점과 생각의 변화를 작성하세요.");
+      if (!currentState.careerText.trim()) errors.push("진로 또는 교과와의 연결을 작성하세요.");
+      const bodyLength = getBodyLength(currentState);
+      if (bodyLength < MIN_SUBMIT_CHARS) {
+        errors.push(`작성 내용이 아직 짧습니다. 현재 ${bodyLength}자이며, 발송하려면 최소 ${MIN_SUBMIT_CHARS}자 이상 작성해야 합니다.`);
+      }
+      return errors;
+    }
+
+    function buildPayload() {
+      const state = collectStateFromScreen();
+      const finalText = buildSummaryText(state);
+      const activity = getActivity(state.activityId) || {};
+      const activityName = getSelectedActivityName(state);
+      const isCustom = isCustomActivityId(state.activityId);
+      const now = new Date();
+      return {
+        appVersion: APP_VERSION,
+        submittedAtClient: now.toISOString(),
+        studentId: state.studentId,
+        studentName: state.studentName,
+        grade: state.studentId ? state.studentId.slice(0, 1) : "",
+        classNumber: state.studentId ? state.studentId.slice(1, 2) : "",
+        className: state.studentId ? getClassName(state.studentId) : "학급 미확인",
+        numberInClass: state.studentId ? state.studentId.slice(2) : "",
+        activityId: isCustom ? `custom:${activityName}` : state.activityId,
+        activityName,
+        customActivityName: isCustom ? activityName : "",
+        department: activity.department || "",
+        month: activity.month || "",
+        audience: activity.audience || "",
+        programIntro: activity.intro || "",
+        activityPeriod: activity.period || "",
+        recordType: state.recordType,
+        purposeText: state.purposeText,
+        actionText: state.actionText,
+        evidenceText: state.evidenceText,
+        learningText: state.learningText,
+        growthText: state.growthText,
+        careerText: state.careerText,
+        followupText: state.followupText,
+        finalText
+      };
+    }
+
+    function makePlainText(payload, includeRestoreData) {
+      const lines = [
+        "생활기록부 활동 기록 수합",
+        "",
+        `제출일시: ${formatDateTime(new Date())}`,
+        `학생: ${payload.studentId} ${payload.studentName}`,
+        `학급: ${payload.className}`,
+        `활동명: ${payload.activityName}`,
+        `기록 영역: ${payload.recordType}`,
+        `시행 부서: ${payload.department}`,
+        `시행 시기: ${payload.month}`,
+        `활동 기간: ${payload.activityPeriod}`,
+        "",
+        "[프로그램 소개]",
+        payload.programIntro,
+        "",
+        "[참여 동기와 주제 선택 이유]",
+        payload.purposeText,
+        "",
+        "[내가 맡은 역할과 실제 수행 과정]",
+        payload.actionText,
+        "",
+        "[기억나는 구체 장면·자료·결과]",
+        payload.evidenceText,
+        "",
+        "[새롭게 알게 된 점과 생각의 변화]",
+        payload.learningText,
+        "",
+        "[드러난 태도·역량 또는 협업 과정]",
+        payload.growthText,
+        "",
+        "[진로 또는 교과와의 연결]",
+        payload.careerText,
+        "",
+        "[후속 노력 또는 확장 활동]",
+        payload.followupText
+      ];
+
+      if (includeRestoreData) {
+        lines.push("", "[복구용 데이터]", JSON.stringify(makeRestoreData(payload)));
+      }
+
+      return lines.join("\n");
+    }
+
+    function makeRestoreData(payload) {
+      return {
+        appVersion: APP_VERSION,
+        savedAt: new Date().toISOString(),
+        studentId: payload.studentId || "",
+        studentName: payload.studentName || "",
+        activityId: payload.activityId || "",
+        customActivityName: payload.customActivityName || "",
+        activityName: payload.activityName || "",
+        recordType: payload.recordType || "",
+        purposeText: payload.purposeText || "",
+        actionText: payload.actionText || "",
+        evidenceText: payload.evidenceText || "",
+        learningText: payload.learningText || "",
+        growthText: payload.growthText || "",
+        careerText: payload.careerText || "",
+        followupText: payload.followupText || "",
+        finalText: payload.finalText || ""
+      };
+    }
+
+    function makeDocHtml(payload) {
+      const plain = makePlainText(payload).split("\n").map(escapeHtml).join("<br>");
+      return `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(payload.studentId)} ${escapeHtml(payload.studentName)}</title>
+        <style>
+          body { font-family: "Malgun Gothic", Arial, sans-serif; line-height: 1.7; color: #111; }
+          h1 { font-size: 20pt; }
+          .box { border: 1px solid #bbb; padding: 14px; margin: 12px 0; }
+        </style>
+      </head><body><h1>생활기록부 활동 기록 수합</h1><div class="box">${plain}</div></body></html>`;
+    }
+
+    function downloadDocument(type) {
+      const errors = validateForSave();
+      if (errors.length) {
+        alert(errors.join("\n"));
+        return;
+      }
+      refreshFinalText();
+      saveDraft(collectStateFromScreen(), true);
+      const payload = buildPayload();
+      const baseName = makeFileBaseName(payload);
+      if (type === "txt") {
+        downloadBlob(`${baseName}.txt`, new Blob(["\ufeff" + makePlainText(payload, true)], { type: "text/plain;charset=utf-8" }));
+      } else {
+        downloadBlob(`${baseName}.doc`, new Blob(["\ufeff" + makeDocHtml(payload)], { type: "application/msword;charset=utf-8" }));
+      }
+    }
+
+    function validateForSave() {
+      const state = collectStateFromScreen();
+      const errors = [];
+      if (!state.studentId) errors.push("파일로 저장하려면 학번을 입력하세요.");
+      if (state.studentId && state.studentId.length !== 4) errors.push("학번은 4자리로 입력하세요.");
+      if (!state.studentName) errors.push("파일로 저장하려면 이름을 입력하세요.");
+      return errors;
+    }
+
+    function downloadBackup() {
+      const backup = {
+        createdAt: new Date().toISOString(),
+        drafts: readDrafts(),
+        snapshots: readSnapshots(),
+        emergency: readJsonFromStorage(EMERGENCY_KEY, null)
+      };
+      const stamp = getFileStamp();
+      downloadBlob(`생기부_활동수합_임시저장백업_${stamp}.json`, new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" }));
+    }
+
+    function importSavedFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const importedState = parseImportedFileText(String(reader.result || ""));
+          if (!importedState) {
+            alert("불러올 수 있는 작성 내용이 없습니다. 이 화면에서 저장한 텍스트 파일인지 확인해 주세요.");
+            return;
+          }
+
+          const ok = confirm("텍스트 파일의 내용을 현재 화면에 불러올까요? 현재 화면의 작성 내용은 불러온 내용으로 바뀝니다.");
+          if (!ok) return;
+
+          currentState = { ...emptyState(), ...importedState, lastSavedAt: new Date().toISOString() };
+          renderState();
+          saveDraft(collectStateFromScreen(), true);
+          setStatus("텍스트 파일 내용을 불러왔습니다.", "strong");
+          els.submitMessage.textContent = "불러온 내용을 확인한 뒤, 기준을 충족하면 선생님께 발송할 수 있습니다.";
+        } catch (error) {
+          alert("파일을 불러오는 중 오류가 발생했습니다. 텍스트 파일 내용을 확인해 주세요.");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function parseImportedFileText(rawText) {
+      const text = String(rawText || "").replace(/^\uFEFF/, "");
+      const fromJson = parseImportedJson(text);
+      if (fromJson) return fromJson;
+
+      const restoreJson = extractRestoreJson(text);
+      if (restoreJson) return normalizeImportedState(restoreJson);
+
+      return parsePlainTextRecord(text);
+    }
+
+    function parseImportedJson(text) {
+      try {
+        const data = JSON.parse(text);
+        if (data && data.drafts) {
+          const currentStudentId = normalizeStudentId(els.studentIdInput.value);
+          const keys = Object.keys(data.drafts);
+          const selectedKey = currentStudentId && data.drafts[currentStudentId] ? currentStudentId : keys[0];
+          return selectedKey ? normalizeImportedState(data.drafts[selectedKey]) : null;
+        }
+        if (data && (data.studentId || data.activityId || data.purposeText)) {
+          return normalizeImportedState(data);
+        }
+      } catch (error) {
+        return null;
+      }
+      return null;
+    }
+
+    function extractRestoreJson(text) {
+      const marker = "[복구용 데이터]";
+      const markerIndex = text.indexOf(marker);
+      if (markerIndex === -1) return null;
+      const jsonText = text.slice(markerIndex + marker.length).trim();
+      if (!jsonText) return null;
+      try {
+        return JSON.parse(jsonText);
+      } catch (error) {
+        const firstLine = jsonText.split(/\r?\n/)[0];
+        try {
+          return JSON.parse(firstLine);
+        } catch (lineError) {
+          return null;
+        }
+      }
+    }
+
+    function parsePlainTextRecord(text) {
+      const studentLine = readHeaderValue(text, "학생");
+      const activityName = readHeaderValue(text, "활동명");
+      const activity = findActivityByName(activityName);
+      const parsedStudent = parseStudentLine(studentLine);
+
+      const state = {
+        studentId: parsedStudent.studentId,
+        studentName: parsedStudent.studentName,
+        activityId: activity ? activity.id : (activityName ? CUSTOM_ACTIVITY_ID : ""),
+        customActivityName: activity ? "" : activityName,
+        recordType: readHeaderValue(text, "기록 영역"),
+        purposeText: readSectionValue(text, "참여 동기와 주제 선택 이유"),
+        actionText: readSectionValue(text, "내가 맡은 역할과 실제 수행 과정"),
+        evidenceText: readSectionValue(text, "기억나는 구체 장면·자료·결과"),
+        learningText: readSectionValue(text, "새롭게 알게 된 점과 생각의 변화"),
+        growthText: readSectionValue(text, "드러난 태도·역량 또는 협업 과정"),
+        careerText: readSectionValue(text, "진로 또는 교과와의 연결"),
+        followupText: readSectionValue(text, "후속 노력 또는 확장 활동"),
+        finalText: readSectionValue(text, "교사용 참고 요약")
+      };
+
+      return hasContent(state) || state.studentId || state.studentName ? normalizeImportedState(state) : null;
+    }
+
+    function normalizeImportedState(data) {
+      const importedActivityId = String(data.activityId || "").trim();
+      const importedActivityName = String(data.customActivityName || data.activityName || (importedActivityId.indexOf("custom:") === 0 ? importedActivityId.slice(7) : "")).trim();
+      const activity = isCustomActivityId(importedActivityId) ? null : (getActivity(data.activityId) || findActivityByName(importedActivityName));
+      const useCustomActivity = isCustomActivityId(importedActivityId) || (!activity && importedActivityName && importedActivityName !== "활동미선택");
+      const state = {
+        studentId: normalizeStudentId(data.studentId || ""),
+        studentName: String(data.studentName || "").trim(),
+        activityId: activity ? activity.id : (useCustomActivity ? CUSTOM_ACTIVITY_ID : ""),
+        customActivityName: useCustomActivity ? importedActivityName : String(data.customActivityName || "").trim(),
+        recordType: String(data.recordType || "").trim(),
+        purposeText: String(data.purposeText || "").trim(),
+        actionText: String(data.actionText || "").trim(),
+        evidenceText: String(data.evidenceText || "").trim(),
+        learningText: String(data.learningText || "").trim(),
+        growthText: String(data.growthText || "").trim(),
+        careerText: String(data.careerText || "").trim(),
+        followupText: String(data.followupText || "").trim(),
+        finalText: String(data.finalText || "").trim()
+      };
+
+      const selectedActivity = getActivity(state.activityId);
+      if (selectedActivity && !selectedActivity.recordTypes.includes(state.recordType)) {
+        state.recordType = selectedActivity.recordTypes[0] || "";
+      }
+      if (!state.finalText) {
+        state.finalText = buildSummaryText(state);
+      }
+      return state;
+    }
+
+    function readHeaderValue(text, label) {
+      const pattern = new RegExp("^" + escapeRegExp(label) + "\\s*:\\s*(.*)$", "m");
+      const match = text.match(pattern);
+      return match ? match[1].trim() : "";
+    }
+
+    function readSectionValue(text, title) {
+      const pattern = new RegExp("\\[" + escapeRegExp(title) + "\\]\\s*([\\s\\S]*?)(?=\\n\\[[^\\]]+\\]|$)");
+      const match = text.match(pattern);
+      return match ? match[1].trim() : "";
+    }
+
+    function parseStudentLine(value) {
+      const match = String(value || "").trim().match(/^(\d{4})\s*(.*)$/);
+      return {
+        studentId: match ? match[1] : "",
+        studentName: match ? match[2].trim() : String(value || "").trim()
+      };
+    }
+
+    function findActivityByName(activityName) {
+      const name = String(activityName || "").trim();
+      if (!name || name === "활동미선택") return null;
+      return ACTIVITIES.find((activity) => activity.name === name) || null;
+    }
+
+    function restoreLatestDraft() {
+      const studentId = normalizeStudentId(els.studentIdInput.value);
+      const snapshots = readSnapshots();
+      const drafts = readDrafts();
+      const emergency = readJsonFromStorage(EMERGENCY_KEY, null);
+      let restored = null;
+
+      if (studentId && snapshots[studentId] && snapshots[studentId].length) {
+        restored = snapshots[studentId][0];
+      } else if (studentId && drafts[studentId]) {
+        restored = drafts[studentId];
+      } else if (emergency && hasContent(emergency)) {
+        restored = emergency;
+      }
+
+      if (!restored) {
+        alert("복구할 자동저장 내용이 없습니다. 학번을 입력한 뒤 다시 시도해 주세요.");
+        return;
+      }
+
+      const label = restored.studentId ? `${restored.studentId} ${restored.studentName || ""}`.trim() : "최근 작성 내용";
+      const ok = confirm(`${label}의 최근 자동저장 내용을 불러올까요? 현재 화면의 내용은 복구 내용으로 바뀝니다.`);
+      if (!ok) return;
+
+      currentState = { ...emptyState(), ...restored };
+      if (studentId) {
+        currentState.studentId = studentId;
+      }
+      renderState();
+      saveDraft(collectStateFromScreen(), true);
+      setStatus("최근 자동저장 내용을 복구했습니다.", "strong");
+    }
+
+    async function submitToTeacher() {
+      const errors = validateForOutput();
+      if (errors.length) {
+        alert(errors.join("\n"));
+        return;
+      }
+      const endpoint = els.endpointInput.value.trim() || DEFAULT_ENDPOINT_URL;
+      if (!endpoint) {
+        alert("현재 파일은 구글 드라이브 발송 주소가 아직 연결되지 않았습니다. 문서 파일 또는 텍스트 파일로 저장해 제출하거나, 선생님이 수합 주소를 넣어 배포한 파일을 사용하세요.");
+        return;
+      }
+      saveDraft(collectStateFromScreen(), true);
+      const payload = buildPayload();
+      const body = new URLSearchParams();
+      body.set("payload", JSON.stringify(payload));
+      body.set("source", "student-record-collector");
+
+      els.submitBtn.disabled = true;
+      els.submitMessage.className = "working";
+      els.submitMessage.textContent = "발송 중입니다. 구글 드라이브와 수합현황표에 저장되는 중이니 창을 닫거나 새로고침하지 마세요.";
+      try {
+        await fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          body
+        });
+        currentState.lastSubmittedAt = new Date().toISOString();
+        saveDraft(currentState, true);
+        els.submitMessage.className = "success";
+        els.submitMessage.textContent = "발송 요청이 완료되었습니다. 같은 학생이 같은 활동을 다시 보내면 선생님 폴더에는 가장 최근 파일만 남습니다.";
+      } catch (error) {
+        els.submitMessage.className = "error";
+        els.submitMessage.textContent = "발송 중 오류가 발생했습니다. 인터넷 연결과 수합 주소를 확인한 뒤 다시 시도하거나 문서 파일로 저장해 제출하세요.";
+      } finally {
+        els.submitBtn.disabled = false;
+      }
+    }
+
+    function resetCurrentDraft() {
+      if (!currentState.studentId) {
+        alert("먼저 학번을 입력하세요.");
+        return;
+      }
+      const ok = confirm("현재 입력한 학번의 작성칸을 비울까요? 이미 저장한 파일이나 선생님께 발송한 자료는 삭제되지 않습니다.");
+      if (!ok) return;
+      const drafts = readDrafts();
+      delete drafts[currentState.studentId];
+      writeDrafts(drafts);
+      currentState = { ...emptyState(), studentId: currentState.studentId, studentName: currentState.studentName };
+      renderState();
+      setStatus("현재 학생 작성칸을 비웠습니다.", "");
+    }
+
+    function getActivity(activityId) {
+      if (isCustomActivityId(activityId)) return CUSTOM_ACTIVITY;
+      return ACTIVITIES.find((activity) => activity.id === activityId);
+    }
+
+    function isCustomActivityId(activityId) {
+      return String(activityId || "").indexOf(CUSTOM_ACTIVITY_ID) === 0 || String(activityId || "").indexOf("custom:") === 0;
+    }
+
+    function getCustomActivityName() {
+      return els.customActivityNameInput ? els.customActivityNameInput.value.trim() : "";
+    }
+
+    function getSelectedActivityName(state) {
+      const source = state || collectStateFromScreen();
+      if (isCustomActivityId(source.activityId)) {
+        return String(source.customActivityName || "").trim() || "기타 활동";
+      }
+      const activity = getActivity(source.activityId);
+      return activity ? activity.name : "선택한 활동";
+    }
+
+    function getClassName(studentId) {
+      if (!/^\d{4}$/.test(studentId)) return "학급 미확인";
+      return `${studentId.slice(0, 1)}학년 ${studentId.slice(1, 2)}반`;
+    }
+
+    function normalizeStudentId(value) {
+      return String(value || "").replace(/\D/g, "").slice(0, 4);
+    }
+
+    function hasContent(state) {
+      return fields.some((fieldId) => (state[fieldId] || "").trim()) || state.studentName || state.activityId || state.customActivityName || state.recordType;
+    }
+
+    function cleanSentence(value) {
+      return (value || "").trim().replace(/\s+/g, " ");
+    }
+
+    function ensurePeriod(value) {
+      if (!value) return "";
+      return /[.!?。]$/.test(value) ? value : `${value}.`;
+    }
+
+    function formatDateTime(date) {
+      return date.toLocaleString("ko-KR", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function getFileStamp() {
+      const now = new Date();
+      const pad = (number) => String(number).padStart(2, "0");
+      return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
+    }
+
+    function makeFileBaseName(payload) {
+      return sanitizeFileName(`${payload.studentId}_${payload.studentName}_${payload.activityName}_${getFileStamp()}`);
+    }
+
+    function sanitizeFileName(value) {
+      return (value || "activity_record").replace(/[\\/:*?"<>|]/g, "_").replace(/\s+/g, "_").slice(0, 120);
+    }
+
+    function escapeRegExp(value) {
+      return String(value || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function downloadBlob(fileName, blob) {
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = fileName;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
